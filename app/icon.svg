@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">Global Distribution Runtime</title>
+  <desc id="description">A luminous command core surrounded by a global data orbit.</desc>
+  <defs>
+    <linearGradient id="frame" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8"/>
+      <stop offset="0.52" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="translate(32 32) rotate(90) scale(13)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a7f3d0"/>
+      <stop offset="0.45" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#064e3b"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B111E"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#2B3A5A" stroke-width="2"/>
+  <circle cx="32" cy="32" r="21" fill="#131B2E" stroke="url(#frame)" stroke-width="2.5"/>
+  <ellipse cx="32" cy="32" rx="21" ry="8.5" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.8"/>
+  <path d="M32 11c5.8 5.7 8.8 12.7 8.8 21S37.8 47.3 32 53M32 11c-5.8 5.7-8.8 12.7-8.8 21S26.2 47.3 32 53" fill="none" stroke="#6366f1" stroke-width="1.5" opacity="0.75"/>
+  <path d="M43.5 22.5A15 15 0 1 0 45 39" fill="none" stroke="#f0f6fc" stroke-width="4" stroke-linecap="round"/>
+  <path d="M35 33h11v10" fill="none" stroke="#f0f6fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="5" fill="url(#core)" stroke="#a7f3d0" stroke-width="1.5"/>
+  <circle cx="11" cy="32" r="2.5" fill="#38bdf8"/>
+  <circle cx="53" cy="32" r="2.5" fill="#10b981"/>
+  <circle cx="32" cy="11" r="2.5" fill="#818cf8"/>
+</svg>

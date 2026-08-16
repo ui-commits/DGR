@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Command Navy: semantic operational palette */
+  --color-canvas: #0B111E;
+  --color-panel: #131B2E;
+  --color-raised: #1A253D;
+  --color-border-c2: #2B3A5A;
+  --color-border-subtle: #22304A;
+  --color-text-primary: #F5F7FA;
+  --color-text-secondary: #8E9DB8;
+  --color-text-muted: #64748B;
+  --color-focus: #00FF87;
+  --color-info: #38BDF8;
+  --color-healthy: #FFD700;
+  --color-warning: #FF9F1C;
+  --color-critical: #FF5368;
+
+  /* Compatibility aliases for existing visual modules */
+  --color-void: #0B111E;
+  --color-obsidian: #131B2E;
+  --color-surface-subtle: #1A253D;
+  --color-surface-card: #1A253D;
+  --color-surface-hover: #22304A;
+  --color-amber-c2: #FF9F1C;
+  --color-fern-c2: #FFD700;
+  --color-cobalt-c2: #00FF87;
+  --color-blue-c2: #38BDF8;
+  --color-red-c2: #FF5368;
+}
+
+@layer base {
+  * { border-color: var(--color-border-c2); }
+  body { background: var(--color-canvas); color: var(--color-text-primary); }
+  button, input, select, textarea { font: inherit; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+}
+
+@layer utilities {
+  .border-structural { @apply border border-[var(--color-border-c2)]; }
+  .panel-bg { @apply bg-[var(--color-panel)] border-[var(--color-border-c2)]; }
+  .glass-panel { @apply bg-[var(--color-panel)]/90 backdrop-blur-md border border-[var(--color-border-c2)] shadow-2xl; }
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-canvas); }
+::-webkit-scrollbar-thumb { background: var(--color-border-c2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3D5078; }
+@keyframes canvas-grid-drift {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 48px 48px, -32px 32px, 0 0; }
+}
+
+@keyframes canvas-scan-sweep {
+  0%, 100% { transform: translateY(-45%) rotate(-7deg); opacity: 0; }
+  18% { opacity: 0.2; }
+  52% { opacity: 0.1; }
+  78% { opacity: 0; }
+  100% { transform: translateY(145%) rotate(-7deg); }
+}
+
+@keyframes canvas-signal-pulse {
+  0%, 100% { transform: scale(0.75); opacity: 0.08; }
+  50% { transform: scale(1.7); opacity: 0.42; }
+}
+
+.canvas-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.canvas-atmosphere__grid {
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 50% 47%, rgba(0, 255, 135, 0.11) 0, transparent 46%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  mask-image: radial-gradient(circle at center, black 0%, rgba(0, 0, 0, 0.55) 54%, transparent 88%);
+  animation: canvas-grid-drift 34s linear infinite;
+}
+
+.canvas-atmosphere__glow {
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  transition: background 420ms ease;
+}
+
+.canvas-atmosphere__scan {
+  left: -28%;
+  right: -28%;
+  top: -18%;
+  height: 42%;
+  position: absolute;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.012) 42%, rgba(56, 189, 248, 0.14) 50%, rgba(56, 189, 248, 0.012) 58%, transparent 100%);
+  filter: blur(1px);
+  transform-origin: center;
+  animation: canvas-scan-sweep 16s ease-in-out infinite;
+}
+
+.canvas-atmosphere__signal {
+  position: absolute;
+  z-index: 1;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-focus);
+  box-shadow: 0 0 0 1px rgba(0, 255, 135, 0.2), 0 0 18px rgba(0, 255, 135, 0.7);
+  animation: canvas-signal-pulse 5.6s ease-in-out infinite;
+}
+
+.canvas-atmosphere__signal-one { left: 24%; top: 33%; }
+.canvas-atmosphere__signal-two { left: 70%; top: 27%; animation-delay: 1.8s; background: var(--color-info); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.18), 0 0 18px rgba(56, 189, 248, 0.65); }
+.canvas-atmosphere__signal-three { left: 61%; top: 72%; animation-delay: 3.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-atmosphere__grid,
+  .canvas-atmosphere__scan,
+  .canvas-atmosphere__signal {
+    animation: none;
+  }
+}
